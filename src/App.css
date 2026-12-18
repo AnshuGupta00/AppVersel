@@ -1,0 +1,7 @@
+.page-content {
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  padding-top: 82px;
+  background-color: #f7f7fb;
+}
