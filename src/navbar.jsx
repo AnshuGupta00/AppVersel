@@ -1,26 +1,62 @@
 import './navbar.css';
+import { useEffect, useState } from 'react';
 
 const Navbar = ({ isDarkMode, toggleDarkMode }) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', closeOnEscape);
+    document.body.classList.add('nav-menu-open');
+
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      document.body.classList.remove('nav-menu-open');
+    };
+  }, [isMenuOpen]);
+
   return (
     <>
-      <aside className="app-sidebar">
+      <button
+        type="button"
+        className={`nav-overlay ${isMenuOpen ? 'open' : ''}`}
+        aria-label="Close navigation"
+        aria-hidden={!isMenuOpen}
+        tabIndex={isMenuOpen ? 0 : -1}
+        onClick={() => setIsMenuOpen(false)}
+      />
+
+      <aside className={`app-sidebar ${isMenuOpen ? 'open' : ''}`}>
         <a className="navbar-brand" href="/" aria-label="AppVersal home">
           <img
             className="navbar-logo"
             src="https://appversal.com/images/appversal-logo.webp"
             alt="AppVersal"
           />
+          <button
+            type="button"
+            className="nav-close"
+            aria-label="Close navigation"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            ×
+          </button>
         </a>
         <nav className="navbar-links" aria-label="Main navigation">
-          <a className="nav-link active" href="#campaign-setup" aria-current="page">
+          <a className="nav-link active" href="#campaign-setup" aria-current="page" onClick={() => setIsMenuOpen(false)}>
             <span className="nav-icon" aria-hidden="true">▦</span>
             <span>Campaign Setup</span>
           </a>
-          <a className="nav-link" href="#templates">
+          <a className="nav-link" href="#templates" onClick={() => setIsMenuOpen(false)}>
             <span className="nav-icon" aria-hidden="true">▤</span>
             <span>Templates</span>
           </a>
-          <a className="nav-link" href="#analytics">
+          <a className="nav-link" href="#analytics" onClick={() => setIsMenuOpen(false)}>
             <span className="nav-icon" aria-hidden="true">⌁</span>
             <span>Analytics</span>
           </a>
@@ -38,6 +74,17 @@ const Navbar = ({ isDarkMode, toggleDarkMode }) => {
 
       <header className="top-navbar">
         <div className="builder-heading">
+          <button
+            type="button"
+            className="nav-menu-button"
+            aria-label={isMenuOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
           <span className="builder-mark" aria-hidden="true">▱</span>
           <div>
             <h1>Simplified Survey Campaign Builder</h1>
@@ -62,7 +109,7 @@ const Navbar = ({ isDarkMode, toggleDarkMode }) => {
 
           <button className="publish-button" type="button">
             <span aria-hidden="true">➤</span>
-            Publish Campaign
+            <span className="publish-label">Publish Campaign</span>
             <span aria-hidden="true">→</span>
           </button>
         </div>
